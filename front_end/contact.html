@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Club | Contact</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">CAMPUS<span>.</span></a>
+
+            <nav class="nav-links" id="navLinks" aria-label="Primary">
+                <a href="index.html">Home</a>
+                <a href="events.html">Events</a>
+                <a href="contact.html" class="active" aria-current="page">Contact</a>
+            </nav>
+
+            <a href="contact.html" class="btn btn-primary nav-cta">Join the Club</a>
+
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+                ☰
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Header -->
+        <section class="page-hero">
+            <div class="container">
+                <span class="eyebrow">WE'RE HERE TO HELP</span>
+                <h1>Let's start a <span>conversation.</span></h1>
+                <p>
+                    Have a question, an idea, or want to join our community?
+                    Send us a message.
+                </p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section section-padding">
+            <div class="container contact-container">
+
+                <div class="contact-info">
+                    <span class="eyebrow">GET IN TOUCH</span>
+                    <h2>We'd love to hear from you.</h2>
+                    <p>
+                        Whether you want to know more about our events,
+                        collaborate with us, or become a member,
+                        feel free to reach out.
+                    </p>
+
+                    <div class="contact-detail">
+                        <h3>Location</h3>
+                        <p>University Campus, Egypt</p>
+                    </div>
+
+                    <div class="contact-detail">
+                        <h3>Email</h3>
+                        <p>campusclub@example.com</p>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrapper">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                autocomplete="name"
+                                placeholder="Enter your full name"
+                                required
+                                minlength="2">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                autocomplete="email"
+                                autocorrect="off"
+                                autocapitalize="none"
+                                spellcheck="false"
+                                placeholder="example@email.com"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input
+                                type="text"
+                                id="subject"
+                                name="subject"
+                                placeholder="What is your message about?"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea
+                                id="message"
+                                name="message"
+                                rows="5"
+                                placeholder="Write your message here..."
+                                required
+                                minlength="5"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            Send Message
+                        </button>
+
+                        <p id="formFeedback" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <a href="index.html" class="logo">CAMPUS<span>.</span></a>
+            <p>Making university life count.</p>
+            <p>© 2026 Campus Club. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
