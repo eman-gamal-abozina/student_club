@@ -681,6 +681,14 @@ img {
     border-radius: var(--radius-sm);
 }
 
+#formFeedback.is-error {
+    color: #991B1B;
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+}
+
 
 /* =========================
    8. CTA & Footer

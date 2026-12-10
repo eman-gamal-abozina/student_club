@@ -1,19 +1,33 @@
-
 import express from "express";
 import cors from "cors";
+import { connectDB } from "./DB/connection.js";
 import messageRoute from "./modules/messages/message.controller.js";
+
 const app = express();
 
 // Middlewares
 app.use(cors());
 app.use(express.json());
 
+const ensureDB = async (_req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (error) {
+        return res.status(500).json({
+            message: "Database connection failed",
+            error: error.message
+        });
+    }
+};
+
 // Test Route
-app.get("/", (req, res) => {
+app.get(["/", "/api"], (_req, res) => {
     return res.status(200).json({
         message: "Student Club API is running successfully!"
     });
 });
-app.use('/message',messageRoute)
+
+app.use(["/message", "/api/message"], ensureDB, messageRoute);
 
 export default app;
