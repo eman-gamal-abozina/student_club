@@ -67,12 +67,15 @@ if (contactForm && formFeedback) {
             formFeedback.className = "";
 
             // Send data to Backend API (uses same-origin /api on Vercel, localhost:5000 for local static preview)
-            const isLocalStatic =
-                window.location.protocol === "file:" ||
-                ["5500", "5501", "8000", "8080", "5173"].includes(window.location.port);
-            const apiEndpoint = isLocalStatic
-                ? "http://localhost:5000/message/create"
-                : "/api/message/create";
+
+const isLocalStatic =
+    window.location.protocol === "file:" ||
+    ["5500", "5501", "8000", "8080", "5173"].includes(window.location.port);
+
+const apiEndpoint = isLocalStatic
+    ? "http://localhost:5000/message/create"
+    : "https://stutentclub.hostless.app/message/create";
+
 
             const response = await fetch(apiEndpoint, {
                 method: "POST",
