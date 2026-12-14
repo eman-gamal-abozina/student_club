@@ -19,6 +19,13 @@ server.use(express.static(frontEndDir));
 // Same API as everywhere else: /api/message/create, /message/create
 server.use(app);
 
+// A missing URI is a config mistake that won't fix itself, so stop right away.
+// Any other DB error (network, Atlas down) keeps the server running and retries on each request.
+if (!process.env.MONGOOSE_URI) {
+    console.error("MONGOOSE_URI is not set. Add it to .env on the EC2 instance.");
+    process.exit(1);
+}
+
 try {
     await connectDB();
 } catch (error) {

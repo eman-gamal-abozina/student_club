@@ -4,6 +4,13 @@ import { connectDB } from "./DB/connection.js";
 
 dotenv.config();
 
+// A missing URI is a config mistake that won't fix itself, so stop right away.
+// Any other DB error (network, Atlas down) keeps the server running and retries on each request.
+if (!process.env.MONGOOSE_URI) {
+    console.error("MONGOOSE_URI is not set. Add it to .env or the host's environment variables.");
+    process.exit(1);
+}
+
 try {
     await connectDB();
 } catch (error) {

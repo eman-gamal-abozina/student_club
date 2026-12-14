@@ -16,7 +16,8 @@ export const connectDB = async () => {
 
     if (!cached.promise) {
         cached.promise = mongoose
-            .connect(uri, { bufferCommands: false })
+            // Give up after 5s instead of Mongoose's default 30s, so the form shows an error quickly
+            .connect(uri, { bufferCommands: false, serverSelectionTimeoutMS: 5000 })
             .then((connection) => {
                 console.log("connected to DB successfully!");
                 return connection;
