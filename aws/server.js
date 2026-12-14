@@ -1,7 +1,7 @@
 // Entry point for AWS EC2 only.
 // Vercel uses api/index.js and Hostless uses back_end/src/server.js; neither imports this file.
 // On EC2 one Node process serves both the frontend pages and the API from the same address.
-import "dotenv/config";
+import dotenv from "dotenv";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import express from "express";
@@ -9,6 +9,12 @@ import app from "../back_end/src/app.controller.js";
 import { connectDB } from "../back_end/src/DB/connection.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+// Read .env from the project root or back_end/, whichever exists on the server
+dotenv.config({
+    path: [path.join(__dirname, "..", ".env"), path.join(__dirname, "..", "back_end", ".env")],
+    quiet: true
+});
 const frontEndDir = path.join(__dirname, "..", "front_end");
 
 const server = express();
