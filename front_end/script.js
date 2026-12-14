@@ -1,10 +1,12 @@
 // ===== API base URL =====
-// Opened from Vercel  -> use Vercel's own serverless API (/api/...)
-// Opened locally      -> use the local Express server (localhost:5000)
-// Opened from AWS EC2 (public IP or *.amazonaws.com) -> same server (/api/...)
-// Opened from anywhere else (Hostless) -> use the Hostless backend
-const HOSTLESS_API_URL = "https://stutentclub.hostless.app";
+// Opened locally                      -> local Express server (localhost:5000)
+// Opened from the Hostless site       -> Hostless backend
+// Opened from anywhere else (Vercel, AWS IP / Elastic IP / custom domain, ...)
+//                                     -> the same server the page came from (/api/...)
 const LOCAL_API_URL = "http://localhost:5000";
+const HOSTLESS_API_URL = "https://stutentclub.hostless.app";
+// The address the Hostless PAGES are opened from (not the API's address)
+const HOSTLESS_SITE_HOSTS = ["studentclub2.hostless.site"];
 
 function getApiBaseUrl() {
     const { protocol, hostname, port } = window.location;
@@ -16,14 +18,9 @@ function getApiBaseUrl() {
         ["5500", "5501", "8000", "8080", "5173"].includes(port);
     if (isLocal) return LOCAL_API_URL;
 
-    if (hostname.endsWith(".vercel.app")) return "/api";
+    if (HOSTLESS_SITE_HOSTS.includes(hostname)) return HOSTLESS_API_URL;
 
-    const isAws =
-        hostname.endsWith(".amazonaws.com") ||
-        /^\d{1,3}(\.\d{1,3}){3}$/.test(hostname); // EC2 public IP like 3.120.45.10
-    if (isAws) return "/api";
-
-    return HOSTLESS_API_URL;
+    return "/api";
 }
 
 const menuToggle = document.getElementById("menuToggle");
