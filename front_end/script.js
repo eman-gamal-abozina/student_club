@@ -1,3 +1,25 @@
+// ===== API base URL =====
+// Opened from Vercel  -> use Vercel's own serverless API (/api/...)
+// Opened locally      -> use the local Express server (localhost:5000)
+// Opened from anywhere else (Hostless) -> use the Hostless backend
+const HOSTLESS_API_URL = "https://stutentclub.hostless.app";
+const LOCAL_API_URL = "http://localhost:5000";
+
+function getApiBaseUrl() {
+    const { protocol, hostname, port } = window.location;
+
+    const isLocal =
+        protocol === "file:" ||
+        hostname === "localhost" ||
+        hostname === "127.0.0.1" ||
+        ["5500", "5501", "8000", "8080", "5173"].includes(port);
+    if (isLocal) return LOCAL_API_URL;
+
+    if (hostname.endsWith(".vercel.app")) return "/api";
+
+    return HOSTLESS_API_URL;
+}
+
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
@@ -66,16 +88,8 @@ if (contactForm && formFeedback) {
             formFeedback.textContent = "";
             formFeedback.className = "";
 
-            // Send data to Backend API (uses same-origin /api on Vercel, localhost:5000 for local static preview)
-
-const isLocalStatic =
-    window.location.protocol === "file:" ||
-    ["5500", "5501", "8000", "8080", "5173"].includes(window.location.port);
-
-const apiEndpoint = isLocalStatic
-    ? "http://localhost:5000/message/create"
-    : "https://stutentclub.hostless.app/message/create";
-
+            // Pick the backend based on where the page was opened from
+            const apiEndpoint = getApiBaseUrl() + "/message/create";
 
             const response = await fetch(apiEndpoint, {
                 method: "POST",
